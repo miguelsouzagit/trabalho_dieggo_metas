@@ -1,0 +1,329 @@
+//trabalho
+#include <stdio.h>
+
+#define MAX_VENDAS 1000
+
+typedef struct {
+    int dia;
+    int diaUtil;
+    double valor;
+} Venda;
+
+int main() {
+
+    int opcao;
+    int diaAtual = 1;
+    int diasUteisMes = 0;
+    int diasUteisPassados = 0;
+    int quantidadeVendas = 0;
+
+    double metaMensal = 70000.00;
+    double totalVendido = 0.0;
+    double novaMeta;
+    double valorVenda;
+    double restante;
+    double percentual;
+    double metaDiaria;
+    double metaDiariaRestante;
+
+    Venda vendas[MAX_VENDAS];
+
+    do {
+
+        printf("\n========================================\n");
+        printf("       SISTEMA DE CONTROLE DE METAS\n");
+        printf("========================================\n");
+
+        printf("Dia atual: %d\n", diaAtual);
+        printf("Meta mensal: R$ %.2f\n", metaMensal);
+        printf("Total vendido: R$ %.2f\n", totalVendido);
+
+        restante = metaMensal - totalVendido;
+
+        if (restante < 0)
+            restante = 0;
+
+        printf("Restante: R$ %.2f\n", restante);
+
+        printf("\n[1] Alterar meta mensal\n");
+        printf("[2] Registrar venda\n");
+        printf("[3] Consultar progresso\n");
+        printf("[4] Historico de vendas\n");
+        printf("[5] Planejamento de meta\n");
+        printf("[6] Avancar dia\n");
+        printf("[0] Sair\n");
+
+        printf("\nEscolha uma opcao: ");
+        scanf("%d", &opcao);
+
+        switch (opcao) {
+
+            case 1:
+
+                printf("\nDigite a nova meta mensal: R$ ");
+                scanf("%lf", &novaMeta);
+
+                if (novaMeta > 0) {
+                    metaMensal = novaMeta;
+                    printf("\nMeta atualizada com sucesso!\n");
+                } else {
+                    printf("\nValor invalido!\n");
+                }
+
+                break;
+
+            case 2:
+
+                if (quantidadeVendas < MAX_VENDAS) {
+
+                    printf("\n========================================\n");
+                    printf("             REGISTRAR VENDA\n");
+                    printf("========================================\n");
+
+                    printf("Dia atual: %d\n", diaAtual);
+                    printf("Digite o valor da venda: R$ ");
+                    scanf("%lf", &valorVenda);
+
+                    if (valorVenda > 0) {
+
+                        vendas[quantidadeVendas].dia = diaAtual;
+                        vendas[quantidadeVendas].valor = valorVenda;
+
+                        quantidadeVendas++;
+                        totalVendido += valorVenda;
+
+                        printf("\nVenda registrada com sucesso!\n");
+                        printf("Valor: R$ %.2f\n", valorVenda);
+                        printf("Total vendido: R$ %.2f\n", totalVendido);
+
+                        restante = metaMensal - totalVendido;
+
+                        if (restante < 0)
+                            restante = 0;
+
+                        printf("Restante da meta: R$ %.2f\n", restante);
+
+                    } else {
+                        printf("\nValor de venda invalido!\n");
+                    }
+
+                } else {
+                    printf("\nLimite de vendas atingido!\n");
+                }
+
+                break;
+
+            case 3:
+
+                printf("\n========================================\n");
+                printf("          PROGRESSO DA META\n");
+                printf("========================================\n");
+
+                printf("Meta mensal: R$ %.2f\n", metaMensal);
+                printf("Total vendido: R$ %.2f\n", totalVendido);
+
+                restante = metaMensal - totalVendido;
+
+                if (restante < 0)
+                    restante = 0;
+
+                printf("Restante: R$ %.2f\n", restante);
+
+                percentual = (totalVendido / metaMensal) * 100;
+
+                printf("Meta atingida: %.2f%%\n", percentual);
+
+                if (totalVendido >= metaMensal) {
+                    printf("\nMETA ATINGIDA!\n");
+                } else {
+                    printf("\nMeta em andamento.\n");
+                }
+
+                printf("Dia atual: %d\n", diaAtual);
+
+                printf("========================================\n");
+
+                break;
+
+            case 4:
+
+                printf("\n========================================\n");
+                printf("          HISTORICO DE VENDAS\n");
+                printf("========================================\n");
+
+                if (quantidadeVendas == 0) {
+
+                    printf("Nenhuma venda registrada.\n");
+
+                } else {
+
+                    for (int dia = 1; dia <= diaAtual; dia++) {
+
+                        double totalDia = 0.0;
+                        int encontrouVenda = 0;
+
+                        printf("\nDIA %02d\n", dia);
+                        printf("----------------------------------------\n");
+
+                        for (int i = 0; i < quantidadeVendas; i++) {
+
+                            if (vendas[i].dia == dia) {
+
+                                printf("Venda %d: R$ %.2f\n",
+                                       i + 1, vendas[i].valor);
+
+                                totalDia += vendas[i].valor;
+                                encontrouVenda = 1;
+                            }
+                        }
+
+                        if (encontrouVenda) {
+                            printf("Total do dia: R$ %.2f\n", totalDia);
+                        } else {
+                            printf("Nenhuma venda neste dia.\n");
+                        }
+                    }
+
+                    printf("\n========================================\n");
+                    printf("TOTAL DO MES: R$ %.2f\n", totalVendido);
+                    printf("Quantidade de vendas: %d\n", quantidadeVendas);
+                    printf("========================================\n");
+                }
+
+                break;
+
+            case 5:
+
+                printf("\n========================================\n");
+                printf("         PLANEJAMENTO DE META\n");
+                printf("========================================\n");
+
+                printf("Meta mensal: R$ %.2f\n", metaMensal);
+                printf("Total vendido: R$ %.2f\n", totalVendido);
+
+                restante = metaMensal - totalVendido;
+
+                if (restante < 0)
+                    restante = 0;
+
+                percentual = (totalVendido / metaMensal) * 100;
+
+                printf("Restante: R$ %.2f\n", restante);
+                printf("Meta atingida: %.2f%%\n", percentual);
+
+                printf("\nInforme o total de dias uteis do mes: ");
+                scanf("%d", &diasUteisMes);
+
+                if (diasUteisMes > 0 &&
+                    diasUteisMes >= diasUteisPassados) {
+
+                    metaDiaria = metaMensal / diasUteisMes;
+
+                    int diasUteisRestantes =
+                        diasUteisMes - diasUteisPassados;
+
+                    printf("\n========================================\n");
+                    printf("             RESULTADO\n");
+                    printf("========================================\n");
+
+                    printf("Meta mensal: R$ %.2f\n", metaMensal);
+                    printf("Dias uteis no mes: %d\n", diasUteisMes);
+                    printf("Dias uteis passados: %d\n", diasUteisPassados);
+                    printf("Meta diaria inicial: R$ %.2f\n", metaDiaria);
+
+                    if (diasUteisRestantes > 0) {
+
+                        metaDiariaRestante =
+                            restante / diasUteisRestantes;
+
+                        printf("Dias uteis restantes: %d\n",
+                               diasUteisRestantes);
+
+                        printf("Necessario por dia daqui para frente: R$ %.2f\n",
+                               metaDiariaRestante);
+
+                    } else {
+
+                        printf("Nao existem mais dias uteis restantes.\n");
+
+                        if (restante > 0) {
+                            printf("A meta mensal ainda nao foi atingida.\n");
+                        }
+                    }
+
+                    printf("========================================\n");
+
+                } else {
+
+                    printf("\nQuantidade de dias uteis invalida!\n");
+
+                }
+
+                break;
+
+            case 6:
+
+                printf("\n========================================\n");
+                printf("             AVANCAR DIA\n");
+                printf("========================================\n");
+
+                printf("Dia atual: %d\n", diaAtual);
+
+                if (diaAtual < 31) {
+
+                    int novoDiaUtil;
+
+                    printf("\nO proximo dia sera um dia util?\n");
+                    printf("[1] Sim\n");
+                    printf("[2] Nao\n");
+                    printf("Escolha: ");
+                    scanf("%d", &novoDiaUtil);
+
+                    if (novoDiaUtil == 1 || novoDiaUtil == 2) {
+
+                        diaAtual++;
+
+                        if (novoDiaUtil == 1) {
+                            diasUteisPassados++;
+                        }
+
+                        printf("\nDia avancado com sucesso!\n");
+                        printf("Novo dia: %d\n", diaAtual);
+
+                        if (novoDiaUtil == 1) {
+                            printf("Dia util contabilizado.\n");
+                        } else {
+                            printf("Dia nao util contabilizado.\n");
+                        }
+
+                    } else {
+
+                        printf("\nOpcao invalida!\n");
+
+                    }
+
+                } else {
+
+                    printf("\nLimite de dias do mes atingido!\n");
+                    printf("Altere o mes ou reinicie o sistema.\n");
+
+                }
+
+                break;
+
+            case 0:
+
+                printf("\nEncerrando o sistema...\n");
+                break;
+
+            default:
+
+                printf("\nOpcao invalida!\n");
+
+        }
+
+    } while (opcao != 0);
+
+    return 0;
+}
+
